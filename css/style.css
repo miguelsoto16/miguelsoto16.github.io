@@ -291,6 +291,7 @@ footer { padding: 21.6px; }
 @media (max-width: 1100px) { .pp-phase1 { grid-template-columns: 1fr; gap: 28px; } .pp-phase1 .pp-maps { justify-content: center; } .pp-phase1-text { max-width: 60ch; } }
 /* rule of thumb: no image taller than the screen */
 .pp-row img, .pp-maps img { max-height: var(--fit-h); object-fit: contain; }
-.about-photo { align-self: start; position: sticky; top: 120px; }
-.about-photo .portrait { max-height: calc(100vh - 160px); width: auto; max-width: 100%; }
-@media (max-width: 750px) { .about-photo { position: static; margin-bottom: 32px; } }
+/* headshot frozen in place on About and Belief while the page scrolls */
+.about-photo .portrait { position: fixed; top: 130px; left: var(--margin); width: auto; max-width: calc((100vw - 2 * var(--margin) - var(--gap)) / 2); max-height: calc(100vh - 170px); }
+.contact-bar { position: relative; z-index: 2; }
+@media (max-width: 750px) { .about-photo { margin-bottom: 32px; } .about-photo .portrait { position: static; max-width: 100%; max-height: none; } }
